@@ -1,0 +1,39 @@
+{
+  "name": "tablepilot-ui",
+  "private": true,
+  "version": "0.5.1",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "check": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.18.0",
+    "@codemirror/commands": "^6.8.0",
+    "@codemirror/lang-sql": "^6.10.0",
+    "@codemirror/language": "^6.11.0",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.5.0",
+    "@codemirror/view": "^6.38.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource/jetbrains-mono": "^5.2.0",
+    "@lezer/highlight": "^1.2.0",
+    "@wailsio/runtime": "3.0.0",
+    "lucide-react": "^1.25.0",
+    "node-sql-parser": "^5.4.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "simple-icons": "^15.0.0",
+    "sql-formatter": "^15.6.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.27.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.0",
+    "vite": "^7.3.1"
+  }
+}

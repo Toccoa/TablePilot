@@ -1,0 +1,23 @@
+name: 问题报告 / Bug report
+description: 报告可复现的问题 / Report an observable problem
+title: "[Bug] "
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: 版本、系统、芯片和数据库 / Version, OS, architecture, database
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 最小复现步骤 / Minimal steps to reproduce
+      description: 使用示例或合成数据。不要附密码、主机名、原始日志或真实数据。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 实际与预期 / Actual and expected behavior
+    validations:
+      required: true

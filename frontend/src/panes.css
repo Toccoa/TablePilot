@@ -1,0 +1,229 @@
+.deck,
+.pane {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex: 1;
+}
+.deck:empty,
+.deck:not(:has(.pane:not([hidden]))),
+.pane[hidden] {
+  display: none;
+}
+.pane {
+  flex-direction: column;
+}
+.deck.stacked {
+  flex-direction: column;
+}
+.deck.split > .pane {
+  container-type: inline-size;
+  position: relative;
+}
+.deck.split > .pane[data-slot='0'] {
+  flex: 0 0 calc(var(--portion) - 6px);
+}
+.paneResize {
+  order: 1;
+  flex: none;
+  width: 12px;
+  display: grid;
+  place-items: center;
+  cursor: col-resize;
+  touch-action: none;
+}
+.paneResize:after {
+  content: '';
+  width: 3px;
+  height: 46px;
+  border-radius: 5px;
+  background: var(--ghost);
+}
+.stacked .paneResize {
+  height: 12px;
+  width: auto;
+  cursor: row-resize;
+}
+.stacked .paneResize:after {
+  width: 46px;
+  height: 3px;
+}
+.paneResize:hover:after {
+  background: var(--accent);
+}
+.paneLabel {
+  display: flex;
+  height: 32px;
+  align-items: center;
+  padding: 0 9px;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--dim);
+  flex: none;
+}
+.paneLabel svg {
+  width: 15px;
+}
+.paneLabel b {
+  font-weight: 600;
+}
+.paneLabel .dropdown > button {
+  font-size: 12px;
+}
+.focused .paneLabel {
+  color: var(--deep);
+}
+.tabBar .toggleSplit.on {
+  color: var(--deep);
+  background: var(--tint);
+}
+.split .pane.focused .tools {
+  box-shadow: inset 0 2px var(--accent);
+}
+.split .pulse,
+.split .restorePulse {
+  display: none !important;
+}
+.split .console .tools,
+.split .console .gridHead {
+  height: 42px;
+  padding-inline: 9px;
+  gap: 4px;
+}
+.split .console .tools .accelerator {
+  display: none;
+}
+@container (max-width:790px) {
+  .split .console .tools .textBtn:not(.commitTx, .cancelTx) {
+    font-size: 0;
+    gap: 0;
+    padding: 6px;
+  }
+  .split .gridHead .resultTabs button {
+    font-size: 0;
+    gap: 0;
+    padding: 5px 8px;
+  }
+  .split .gridHead .resultTabs .counter {
+    font-size: 11px;
+  }
+  .split .tools .slash,
+  .split .tools .slash + .truncate,
+  .split .gridHead .success svg {
+    display: none;
+  }
+  .split .tools .dropdown > button {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .split .gridHead button.textBtn {
+    font-size: 0;
+    gap: 0;
+  }
+  .split .tools .targetName {
+    display: inline;
+  }
+  .split .tools .run {
+    min-width: 46px;
+    padding: 5px 10px;
+  }
+}
+@container (max-width:540px) {
+  .split .tools .formatBtn,
+  .split .tools .openSnippets,
+  .split .tools .run span,
+  .split .tools .dropdown > button > svg:last-child {
+    display: none;
+  }
+  .split .tools .run {
+    font-size: 0;
+    gap: 0;
+    min-width: 30px;
+  }
+  .split .gridHead .success {
+    display: none;
+  }
+  .split .tools .consoleMode {
+    font-size: 11px;
+    padding: 4px;
+  }
+  .split .console.inTransaction .tools {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 44px;
+    row-gap: 2px;
+  }
+  .split .tools .production {
+    font-size: 10px;
+    padding: 2px;
+  }
+}
+.erStatus {
+  color: var(--ok);
+  font-weight: 500;
+}
+dialog.wide:has(.objectSource) {
+  width: min(960px, 92vw);
+}
+.objectSource {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: calc(90vh - 140px);
+  overflow: auto;
+}
+.sourceCode {
+  height: min(435px, 46vh);
+  min-height: 155px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--base);
+}
+.sourceCode .cm-exec {
+  display: none;
+}
+.objectSource input {
+  padding: 7px 10px;
+  margin-left: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--faint);
+  color: var(--text);
+}
+.objectSource small {
+  color: var(--muted);
+}
+.objectSource .failure {
+  overflow-wrap: anywhere;
+}
+.viewDiff {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  min-height: 125px;
+}
+.viewDiff section {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.viewDiff pre {
+  margin: 0;
+  background: var(--faint);
+  font: 13px/1.7 var(--mono);
+  border-radius: 12px;
+  padding: 14px;
+  white-space: pre-wrap;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+  height: 32vh;
+}
+.viewDiff section + section pre {
+  background: var(--pale);
+  color: var(--code);
+}

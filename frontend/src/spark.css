@@ -1,0 +1,267 @@
+/* Shared surfaces for SQL diagnostics, project files and plan review */
+.traceHint,
+.editor .cm-diagnostic {
+  font: 12px/1.65 system-ui;
+  max-width: 440px;
+  padding: 9px 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.editor .cm-tooltip {
+  background: var(--base);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 10px;
+  box-shadow: var(--float);
+  overflow: hidden;
+}
+.editor .cm-panels-bottom {
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+.editor .cm-panel.cm-panel-lint ul {
+  max-height: 96px;
+  overflow: auto;
+}
+.editor .cm-panel-lint [aria-selected='true'] {
+  background: var(--tint);
+  color: var(--deep);
+}
+.editor .cm-lintRange-error {
+  background-position: left bottom;
+}
+.customEditor select,
+.projectHub :is(select, input),
+.compareScope select,
+.globalFind {
+  background: var(--base);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  min-width: 0;
+  padding: 7px 10px;
+  color: var(--ink);
+  font-size: 13px;
+  max-width: 65%;
+}
+.customEditor .fontSample,
+.planColumns pre {
+  font: 13px/1.7 var(--mono);
+  padding: 14px;
+  background: var(--faint);
+  border-radius: 12px;
+  color: var(--code);
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 124px;
+  overflow-wrap: anywhere;
+}
+.customEditor .fontSample b {
+  color: var(--keyword);
+}
+.customEditor label.flex {
+  min-height: 32px;
+  gap: 9px;
+  font-size: 13px;
+}
+.customEditor select {
+  min-width: 140px;
+}
+dialog.wide:has(.projectHub) {
+  width: min(880px, 92vw);
+}
+.projectHub {
+  display: grid;
+  grid-template-columns: 56fr 44fr;
+  gap: 16px;
+  min-height: 360px;
+}
+.projectHub section {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+  min-height: 0;
+  background: var(--faint);
+  padding: 18px;
+  border-radius: 16px;
+}
+.projectHub section + section {
+  background: var(--base);
+  border: 1px solid var(--line);
+}
+.projectHub .flex {
+  gap: 10px;
+}
+.projectHub p,
+.projectHub small,
+.customEditor p {
+  color: var(--dim);
+  font: 12px/1.7 system-ui;
+  margin: 0;
+}
+.projectHub .fileListing {
+  overflow: auto;
+  min-height: 80px;
+  max-height: 32vh;
+  flex: 1;
+}
+.projectHub .fileListing :is(button, p) {
+  display: block;
+  text-align: left;
+  font-size: 13px;
+  padding: 9px;
+  border-bottom: 1px solid var(--line);
+  width: 100%;
+}
+.projectHub .fileListing button:hover {
+  background: var(--tint);
+  color: var(--deep);
+  border-radius: 8px;
+}
+.projectHub input,
+.projectHub select {
+  flex: 1;
+}
+.projectHub button {
+  font-size: 13px;
+}
+.cacheNav {
+  flex-wrap: wrap;
+}
+.cacheNav .globalCache {
+  width: auto;
+  color: var(--accent);
+  font-size: 12px;
+  padding: 0 8px;
+  background: var(--base);
+  border-radius: 7px;
+}
+.cacheNav .globalCache:disabled {
+  opacity: 0.55;
+}
+.cacheNav dialog button {
+  width: auto;
+  height: auto;
+}
+.cacheNav dialog input.globalFind {
+  width: 100%;
+  max-width: none;
+  text-align: left;
+  padding: 10px;
+}
+.cacheNav dialog input[type='checkbox'] {
+  width: 15px;
+}
+.cacheNav dialog {
+  font-size: 14px;
+  color: var(--ink);
+}
+.lab .compareScope {
+  padding: 4px 0 10px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.lab .compareScope select {
+  width: 260px;
+  max-width: 28vw;
+}
+.lab .compareScope small {
+  max-width: 45%;
+  overflow-wrap: anywhere;
+  color: var(--deep);
+}
+.versionLab .labBar {
+  flex-wrap: wrap;
+}
+.planPair select {
+  max-width: 265px;
+}
+.planPair > .flex {
+  flex-wrap: wrap;
+}
+.planColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+.planColumns section {
+  background: var(--base);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  min-width: 0;
+  font-size: 13px;
+}
+.planColumns strong {
+  font-size: 18px;
+  color: var(--deep);
+  display: block;
+}
+.planColumns small {
+  display: block;
+  margin: 6px 0 10px;
+}
+.planColumns .node {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .projectHub,
+  .planColumns {
+    grid-template-columns: 1fr;
+  }
+  .projectHub .fileListing {
+    max-height: 155px;
+  }
+}
+
+.editorWrap {
+  position: relative;
+}
+.editorWrap .sqlProblems {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  z-index: 5;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--gold);
+  background: var(--base);
+  border: 1px solid var(--line);
+  box-shadow: var(--float);
+}
+.editorWrap:has(.cm-panel-lint) .sqlProblems {
+  display: none;
+}
+.editor .cm-lintRange-error {
+  background-color: #f5625617;
+}
+.cacheNav dialog header .icon {
+  width: 28px;
+  height: 28px;
+}
+.labBar small {
+  overflow-wrap: anywhere;
+}
+.editor .cm-panel.cm-panel-lint ul .cm-diagnostic {
+  max-width: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 25px 5px 12px;
+  line-height: 1.5;
+  border-left-width: 2px;
+}
+.editor .cm-panel.cm-panel-lint .cm-diagnosticSource {
+  margin: 0 0 0 auto;
+}
+.editor .cm-panel.cm-panel-lint ul [aria-selected] {
+  background: var(--tint) !important;
+  color: var(--deep) !important;
+}
+.editor .cm-panel.cm-panel-lint [name='close'] {
+  height: 25px;
+  width: 22px;
+}

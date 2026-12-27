@@ -1,0 +1,187 @@
+.unsaved {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.fileStatus {
+  max-width: 230px;
+  color: var(--deep);
+}
+.wrapPath {
+  white-space: pre-wrap;
+  word-break: break-all;
+  user-select: text;
+}
+.virtualRows {
+  table-layout: fixed;
+  min-width: 100%;
+}
+.virtualRows th > div {
+  overflow: hidden;
+}
+.gridScroll:has(.virtualRows) {
+  overflow-anchor: none;
+}
+dialog.wide:has(.resultLens) {
+  width: min(1020px, 94vw);
+}
+.resultLens {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: min(69vh, 680px);
+  overflow: auto;
+}
+.lensSources {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  position: relative;
+}
+.lensSources section {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--faint);
+  border-radius: 14px;
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+.lensSources section b,
+.lensRows b {
+  font-weight: 550;
+  color: var(--deep);
+}
+.lensSources > .icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--deep);
+}
+.lensSources .flex {
+  gap: 12px;
+  min-width: 0;
+}
+.lensSources label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.lensSources select {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  background: var(--base);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+.resultLens small {
+  color: var(--muted);
+}
+.lensTabs {
+  gap: 6px;
+}
+.lensTabs button {
+  padding: 7px 12px;
+  border-radius: 9px;
+  color: var(--dim);
+}
+.lensTabs b {
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.lensTabs .chosen {
+  background: var(--tint);
+  color: var(--deep);
+}
+.lensRows {
+  min-height: 135px;
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  flex: 1;
+}
+.lensRows table {
+  table-layout: fixed;
+  width: 100%;
+  text-align: left;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.lensRows th {
+  position: sticky;
+  top: 0;
+  background: var(--faint);
+}
+.lensRows th:first-child {
+  width: 95px;
+}
+.lensRows th:nth-child(2) {
+  width: 120px;
+}
+.lensRows td div {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+  line-height: 26px;
+  height: 26px;
+  font: 13px/26px var(--mono);
+}
+.lensRows td:last-child {
+  background: var(--pale);
+}
+.depends {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--faint);
+  font-size: 12px;
+  max-height: 190px;
+  overflow: auto;
+  flex: none;
+}
+.depends summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.depends summary span {
+  color: var(--deep);
+}
+.depends > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 12px 0;
+}
+.depends section {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+}
+.depends button {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--deep);
+  padding: 5px 0;
+}
+.depends small {
+  white-space: normal;
+}
+.depends button small {
+  white-space: nowrap;
+}
+.diagram > .labBar:first-child {
+  flex-wrap: wrap;
+  gap: 7px;
+}

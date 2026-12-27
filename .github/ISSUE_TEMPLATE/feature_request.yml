@@ -1,0 +1,10 @@
+name: 功能建议 / Feature request
+description: 描述你希望更顺畅完成的工作 / Describe the workflow you want to improve
+title: "[Idea] "
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: 工作场景、当前困难和希望达成的结果 / Workflow, friction, and desired outcome
+    validations:
+      required: true

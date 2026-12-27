@@ -1,0 +1,208 @@
+.sets {
+  flex: none;
+  overflow-x: auto;
+  gap: 5px;
+  padding: 2px 3px 9px;
+}
+.sets button,
+.keys button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--dim);
+  background: var(--base);
+  font-size: 12px;
+  font-weight: 550;
+}
+.sets button small {
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+.keys button:hover,
+.sets button:hover {
+  background: var(--pale);
+}
+.keys button.on,
+.sets button.on {
+  color: var(--deep);
+  background: var(--tint);
+  border-color: transparent;
+}
+.sets button.failure {
+  color: var(--danger);
+  border-color: currentColor;
+}
+.structure > .flex > h3 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.structure > .flex > .textBtn,
+.tools > .scriptRun {
+  white-space: nowrap;
+  flex: none;
+}
+.tools > .scriptRun {
+  color: var(--deep);
+}
+.historyTools {
+  gap: 10px;
+  margin: 4px 10px 10px;
+  font-size: 12px;
+}
+.historyTools .textBtn {
+  color: var(--deep);
+}
+.settings .rememberDesk {
+  margin: 0 10px 0 0;
+  accent-color: var(--deep);
+}
+.saveError {
+  position: fixed;
+  bottom: 35px;
+  left: 24px;
+  padding: 12px;
+  background: var(--base);
+  color: var(--danger);
+  z-index: 35;
+  box-shadow: var(--surface);
+  border-radius: 10px;
+}
+.advanced input[type='checkbox'] {
+  margin: 0;
+  accent-color: var(--deep);
+}
+.advanced input[type='number'] {
+  width: 110px;
+}
+.advanced .keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-height: 120px;
+  overflow: auto;
+  flex: none;
+}
+.advanced .keys button {
+  font: 12px var(--mono);
+}
+.advanced .catalogList,
+.graph {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-height: 60px;
+  background: var(--faint);
+}
+.advanced .catalogList > * {
+  display: block;
+  padding: 13px 15px;
+  background: var(--base);
+  width: 100%;
+  text-align: left;
+}
+.advanced .catalogList > .flex {
+  display: flex;
+}
+.advanced .catalogList > * + * {
+  border-top: 1px solid var(--line2);
+}
+.advanced .catalogList > button:hover,
+.advanced .catalogList > label:hover {
+  background: var(--pale);
+}
+.advanced .catalogList > label:has(:checked) {
+  background: var(--tint);
+}
+.advanced .grow {
+  min-width: 0;
+}
+.advanced b,
+.advanced .failure {
+  overflow-wrap: anywhere;
+}
+.advanced code {
+  display: block;
+  font: 12px/1.6 var(--mono);
+  color: var(--dim);
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.advanced .slowList code {
+  overflow: hidden;
+  max-height: 6.4em;
+  margin-bottom: 4px;
+}
+.advanced .plan[hidden] {
+  display: none;
+}
+.graph {
+  padding: 12px;
+}
+.graph .node {
+  position: relative;
+  border: 1px solid var(--line2);
+  border-left: 3px solid var(--accent);
+  background: var(--base);
+  border-radius: 9px;
+  padding: 12px 15px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.graph .node + .node {
+  margin-top: 8px;
+}
+.graph .warn {
+  border-left-color: var(--gold);
+}
+.graph .node b {
+  font: 600 13px var(--mono);
+}
+.graph .signal {
+  display: block;
+  color: var(--gold);
+  margin-top: 4px;
+}
+.advanced .track {
+  height: 4px;
+  background: var(--soft);
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.advanced .track i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 5px;
+}
+.graph .warn .track i {
+  background: var(--gold);
+}
+@media (max-width: 1160px) {
+  .console .tools {
+    gap: 3px;
+    padding-inline: 10px;
+  }
+  .console .tools .textBtn {
+    padding-inline: 6px;
+  }
+  .console .tools .accelerator {
+    display: none;
+  }
+  .structure > .flex > .textBtn {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 1020px) {
+  .console .tools > .formatBtn {
+    display: none;
+  }
+}

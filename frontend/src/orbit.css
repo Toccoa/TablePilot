@@ -1,0 +1,304 @@
+.projectLabel {
+  max-width: 110px;
+}
+.treeFolder {
+  margin: 4px 0;
+}
+.treeFolder > summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--dim);
+  padding: 8px 12px;
+  overflow: hidden;
+}
+.treeFolder > summary svg,
+.groupLine svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--deep);
+}
+.treeFolder > summary small {
+  margin-left: auto;
+}
+.treeFolder > .treeSource {
+  margin-left: 8px;
+  border-left: 1px solid var(--line);
+}
+.projectSheet {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  gap: 18px;
+  min-height: 310px;
+}
+.projectSheet section {
+  min-width: 0;
+  max-height: 56vh;
+  overflow: auto;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--faint);
+}
+.projectSheet section + section {
+  background: var(--base);
+  border: 1px solid var(--line);
+}
+.projectSheet p,
+.projectSheet small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.groupLine {
+  gap: 4px;
+  padding: 4px 5px;
+  border-radius: 8px;
+}
+.groupLine.active {
+  background: var(--tint);
+  color: var(--deep);
+}
+.groupLine.sub {
+  padding-left: 24px;
+}
+.groupLine > .flex {
+  gap: 7px;
+  min-width: 0;
+}
+.groupLine .icon {
+  width: 22px;
+}
+.groupLine .icon svg {
+  width: 13px;
+  color: var(--dim);
+}
+.projectMember {
+  gap: 9px;
+  border-top: 1px solid var(--line2);
+  padding: 12px 0;
+}
+.projectMember select,
+.groupForm input,
+.versionLab :is(input, select),
+.cacheNav input {
+  background: var(--base);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 8px;
+  min-width: 0;
+  padding: 7px 9px;
+}
+.projectMember select {
+  max-width: 52%;
+  font-size: 12px;
+}
+.groupForm {
+  padding: 0 25px 12px;
+  gap: 12px;
+}
+.editor .cm-panels {
+  background: var(--faint);
+  border-color: var(--line);
+  color: var(--text);
+  max-height: 60%;
+  overflow: auto;
+}
+.editor .cm-panel.cm-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 28px 6px 10px;
+  font: 12px system-ui;
+}
+.editor .cm-search .cm-textfield,
+.editor .cm-search .cm-button {
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--base);
+  padding: 4px 8px;
+  color: var(--text);
+  font: inherit;
+  margin: 0;
+}
+.editor .cm-search .cm-button:hover {
+  color: var(--deep);
+  background: var(--tint);
+}
+.editor .cm-search label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.editor .cm-search .cm-textfield {
+  width: 150px;
+}
+.editor .cm-search br {
+  flex-basis: 100%;
+  display: block;
+}
+.editor .cm-cursor {
+  border-left: 2px solid var(--accent);
+}
+.editor .cm-focused .cm-selectionBackground,
+.editor .cm-selectionBackground {
+  background: var(--tint) !important;
+}
+.editorWrap:has(.cm-search) .pulse {
+  display: none;
+}
+.planStats {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+.planStats section {
+  background: var(--faint);
+  border-radius: 12px;
+  padding: 10px 16px;
+  flex: 1;
+}
+.planStats b {
+  display: block;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+  margin-top: 3px;
+  color: var(--deep);
+}
+.advanced .plan td {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+  max-width: 600px;
+}
+@container (max-width:625px) {
+  .split .tools :is(.findSQL, .openSnippets, .formatBtn) {
+    display: none;
+  }
+}
+.versionLab {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 14px;
+  flex: 1;
+}
+.versionLab .labBar {
+  flex-wrap: wrap;
+}
+.versionLab .labBar .flex {
+  gap: 10px;
+}
+.versionLab select {
+  max-width: 180px;
+}
+.versionLab small,
+.versionLab p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.versionLab .versionTimeline,
+.changeset,
+.versionLab .migrationText {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.versionLab button:not(.textBtn) svg {
+  width: 16px;
+}
+.versionPrompt {
+  background: var(--faint);
+  border-radius: 15px;
+  padding: 24px;
+}
+.versionPrompt .flex {
+  gap: 16px;
+}
+.changeset {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 14px;
+}
+.changeset > section,
+.changeset > div,
+.versionTimeline {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: auto;
+  min-width: 0;
+}
+.changeset > div {
+  padding: 16px;
+}
+.changeset > div > small {
+  display: block;
+  margin: 16px 0 6px;
+}
+.changeset > section > button,
+.versionTimeline button {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid var(--line2);
+  font-size: 13px;
+}
+.versionLab .chosen {
+  background: var(--tint);
+  color: var(--deep);
+}
+.versionLab pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--faint);
+  margin: 0;
+  padding: 16px;
+  color: var(--code);
+  font: 13px/1.8 var(--mono);
+  border-radius: 12px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.cacheNav {
+  flex: none;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--dim);
+  background: var(--tint);
+  padding: 5px 11px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+  min-height: 37px;
+}
+.cacheNav > svg {
+  color: var(--deep);
+  width: 15px;
+  flex: none;
+}
+.cacheNav input {
+  width: 58px;
+  text-align: center;
+  padding: 4px;
+}
+.cacheNav button {
+  height: 24px;
+  width: 24px;
+}
+@container (max-width:490px) {
+  .split .tools .findSQL,
+  .split .tools .diskMode {
+    display: none;
+  }
+  .cacheNav {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,121 @@
+.sourceHead .dbsource {
+  min-width: 0;
+  flex: 1;
+}
+.sourceHead > .icon {
+  color: var(--muted);
+  width: 24px;
+}
+.sourceHead > .icon:hover {
+  color: var(--accent);
+}
+.objectInfo,
+.treeError {
+  display: block;
+  color: var(--muted);
+  margin: 6px 15px;
+  white-space: normal;
+  word-break: break-word;
+}
+fieldset.body {
+  border: none;
+  margin: 0;
+  min-width: 0;
+}
+.sources {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.form .checks,
+.timeout {
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--dim);
+}
+.checks label {
+  flex: 1;
+}
+.form .checks input {
+  margin: 0;
+  width: 15px;
+  height: 15px;
+}
+.form .timeout input {
+  width: 80px;
+}
+.form .flex input.grow {
+  min-width: 0;
+  margin-right: 8px;
+}
+.manage button {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  padding: 11px;
+  gap: 12px;
+}
+.manage p,
+.hint,
+.plan,
+.statusbar {
+  overflow-wrap: anywhere;
+}
+.failure,
+.treeError {
+  color: #d94453;
+}
+.positive {
+  color: #179968;
+}
+.manage svg,
+.segments svg,
+.form svg:not(.sources svg) {
+  width: 16px;
+  height: 16px;
+}
+.tools .targetName {
+  max-width: 165px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.tools .truncate {
+  max-width: 160px;
+}
+.tools .dropdown > .popover {
+  left: 0;
+  right: auto;
+}
+.plan,
+.structure {
+  overflow: auto;
+}
+.plan table {
+  border-collapse: collapse;
+  font:
+    12px JB,
+    monospace;
+}
+.plan td,
+.plan th {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: pre;
+  text-align: left;
+}
+.statusbar .truncate {
+  max-width: 55%;
+}
+.tab > button:first-child {
+  overflow: hidden;
+  white-space: nowrap;
+}
+dialog form {
+  max-height: 86vh;
+  overflow: auto;
+}
+.toast {
+  max-width: 80vw;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

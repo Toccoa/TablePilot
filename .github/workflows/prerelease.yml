@@ -1,0 +1,75 @@
+name: Publish test candidate
+on:
+  push:
+    tags: ['v*-rc.*']
+permissions:
+  contents: read
+concurrency:
+  group: candidate-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Check tag and release notes
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./frontend/package.json').version")
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$ ]]
+          [[ "$GITHUB_REF_NAME" == "v$version-rc."* ]]
+          test -s "docs/releases/$GITHUB_REF_NAME.md"
+      - run: brew install makensis
+      - run: npm --prefix frontend ci
+      - run: npm --prefix frontend test
+      - run: ./scripts/package-candidate.sh
+      - run: go vet ./... && go test -timeout 3m ./...
+      - name: Stage candidate files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p candidate
+          cp build/TablePilot-*.dmg build/TablePilot-*.zip build/TablePilot-*-Setup.exe build/TablePilot-*-SHA256.txt candidate/
+          cp "docs/releases/$GITHUB_REF_NAME.md" candidate/RELEASE.md
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: test-candidate
+          path: candidate/
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: test-candidate
+          path: candidate
+      - name: Verify and publish GitHub prerelease
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd candidate
+          shasum -a 256 -c TablePilot-*-SHA256.txt
+          gh release create "$GITHUB_REF_NAME" TablePilot-* \
+            --prerelease --verify-tag --draft --title "TablePilot $GITHUB_REF_NAME · Test candidate" --notes-file RELEASE.md
+          mkdir received
+          gh release download "$GITHUB_REF_NAME" --dir received --pattern 'TablePilot-*'
+          (cd received; shasum -a 256 -c TablePilot-*-SHA256.txt)
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest=false
+          gh release view "$GITHUB_REF_NAME" --json url,isDraft,isPrerelease,assets

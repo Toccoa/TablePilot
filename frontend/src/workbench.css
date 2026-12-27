@@ -1,0 +1,490 @@
+.labDock,
+.labBar,
+.erRow,
+.erHead,
+.labBar label,
+.labNav .segments button,
+.catalogNav button {
+  display: flex;
+  align-items: center;
+}
+.labDock {
+  gap: 3px;
+  margin: 0 0 9px;
+  flex: none;
+}
+.labDock button {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--dim);
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.labDock svg,
+.labBar svg,
+.erHead svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.labDock button:hover,
+.labDock button:focus-visible {
+  background: var(--glaze);
+  color: var(--deep);
+  box-shadow: var(--float);
+}
+main button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+main button {
+  transition:
+    background-color 0.12s,
+    color 0.12s,
+    box-shadow 0.12s;
+}
+.tools > .openSnippets {
+  color: var(--dim);
+}
+.tools > .openSnippets:hover,
+.lab .textBtn,
+.snippets .textBtn {
+  color: var(--deep);
+}
+dialog.wide:has(.lab) {
+  width: min(1080px, 94vw);
+}
+dialog.wide:has(.snippets) {
+  width: min(760px, 90vw);
+}
+.lab,
+.diagram,
+.inspectObj,
+.labReview,
+.snippets {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 14px;
+}
+.lab {
+  height: min(730px, calc(91vh - 68px));
+  padding: 0 22px 18px;
+}
+.lab .labNav {
+  border-bottom: 1px solid var(--line2);
+  padding: 14px 0;
+}
+.labBar {
+  flex: none;
+  min-width: 0;
+  gap: 10px;
+  color: var(--dim);
+  font-size: 12px;
+}
+.labBar .grow {
+  min-width: 0;
+}
+.labBar label,
+.labNav .segments button {
+  gap: 6px;
+  white-space: nowrap;
+}
+.labBar label input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+.labBar button {
+  white-space: nowrap;
+}
+.lab :is(input:not([type='checkbox']), select),
+.snippets :is(input, select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  height: 33px;
+  background: var(--faint);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 0 10px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.labBar select {
+  max-width: 230px;
+}
+.lab :is(input, select):focus,
+.snippets :is(input, textarea, select):focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.catalogBody {
+  display: grid;
+  grid-template-columns: minmax(180px, 29%) minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  gap: 22px;
+}
+.catalogNav {
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  padding-right: 14px;
+  min-height: 0;
+}
+.catalogNav button {
+  width: 100%;
+  height: 36px;
+  gap: 10px;
+  padding-inline: 10px;
+  text-align: left;
+  border-radius: 9px;
+  color: var(--text);
+}
+.catalogNav button:hover {
+  background: var(--faint);
+}
+.catalogNav button.chosen {
+  background: var(--tint);
+  color: var(--deep);
+}
+.catalogNav button span,
+.inspectObj small,
+.snippets small,
+.lab > small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.catalogNav button span {
+  min-width: 32px;
+  flex: none;
+}
+.catalogNav button b {
+  font-weight: 530;
+}
+.lab pre,
+.snippets pre,
+.snippets textarea {
+  background: var(--faint);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--code);
+  font: 13px/1.8 var(--mono);
+  overflow: auto;
+  user-select: text;
+  -webkit-user-select: text;
+  padding: 16px;
+  margin: 0;
+  border-radius: 12px;
+  min-height: 0;
+}
+.lab pre {
+  flex: 1;
+}
+.labReview {
+  margin: auto;
+  width: min(610px, 100%);
+  gap: 20px;
+}
+.labReview pre {
+  flex: auto;
+}
+.labReview label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.renameLine {
+  border-top: 1px solid var(--line2);
+  padding-top: 14px;
+}
+.lab .failure {
+  overflow: auto;
+  max-height: 80px;
+  overflow-wrap: anywhere;
+}
+.snippets .catalogBody,
+.snippets textarea {
+  height: min(320px, 39vh);
+  flex: none;
+}
+.snippets textarea {
+  resize: vertical;
+}
+.diagram {
+  flex: 1;
+}
+.canvasER {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  isolation: isolate;
+  cursor: grab;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    radial-gradient(var(--line) 0.9px, transparent 1px) 0 0 /16px 16px,
+    var(--faint);
+  touch-action: none;
+}
+.canvasER:active {
+  cursor: grabbing;
+}
+.erLinks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  max-width: none;
+}
+.erLinks g {
+  color: var(--accent);
+  fill: currentColor;
+}
+.erLinks path {
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+}
+.erLinks .inferred {
+  color: var(--muted);
+}
+.erLinks .inferred path {
+  stroke-dasharray: 5 4;
+}
+.entity {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow:
+    var(--surface),
+    0 0 0 1px var(--line);
+  background: var(--base);
+  transition: opacity 0.12s;
+  user-select: none;
+}
+.entity.chosen {
+  box-shadow:
+    var(--surface),
+    0 0 0 2px var(--accent);
+  z-index: 2;
+}
+.entity.fade {
+  opacity: 0.48;
+}
+.erHead {
+  background: var(--pale);
+  padding: 0 7px 0 12px;
+  gap: 7px;
+  height: 40px;
+  color: var(--deep);
+  border-bottom: 1px solid var(--line2);
+}
+.erRow {
+  height: 24px;
+  padding: 0 12px;
+  gap: 7px;
+  font: 12px var(--mono);
+}
+.erRow:hover {
+  background: var(--tint);
+}
+.erRow span {
+  width: 16px;
+  flex: none;
+  color: var(--deep);
+  font-size: 10px;
+}
+.erRow span svg {
+  width: 13px;
+  height: 13px;
+  color: var(--gold);
+}
+.erRow b {
+  font-weight: 400;
+  color: var(--ink);
+}
+.erRow small {
+  margin-left: auto;
+  max-width: 43%;
+  color: var(--muted);
+  font-size: 10.5px;
+}
+.legend {
+  color: var(--muted);
+}
+.legend span:before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  border-top: 2px solid var(--accent);
+  width: 20px;
+  margin-right: 6px;
+}
+.legend span + span:before {
+  border-top: 2px dashed var(--muted);
+}
+.observer {
+  overflow: auto;
+}
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.metric {
+  background: linear-gradient(150deg, var(--base), var(--pale));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 15px 18px;
+  display: grid;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--dim);
+}
+.metric b {
+  font-size: 22px;
+  color: var(--ink);
+  font-weight: 550;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.metric small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.metric svg {
+  width: 100%;
+  height: 44px;
+  background: repeating-linear-gradient(transparent 0 13px, var(--line2) 13px 14px);
+  color: var(--accent);
+}
+.metric:nth-child(3n + 2) svg {
+  color: var(--ok);
+}
+.metric:nth-child(3n + 3) svg {
+  color: #9874ed;
+}
+.chunkBar {
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.chunkBar b {
+  font: 12px var(--mono);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1240px) {
+  .console .tools .accelerator {
+    display: none;
+  }
+  .console .tools {
+    gap: 4px;
+    padding-inline: 10px;
+  }
+  .console .tools .textBtn {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 1110px) {
+  .console .tools > .formatBtn {
+    font-size: 0;
+    gap: 0;
+  }
+  .console .tools .textBtn {
+    gap: 4px;
+  }
+  .console.inTransaction .tools > .formatBtn {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main *,
+  main *:before,
+  main *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.labDock {
+  background: var(--ice);
+  border: 1px solid var(--rim);
+  border-radius: 14px;
+  padding: 2px;
+  backdrop-filter: blur(18px);
+}
+.catalogNav button {
+  justify-content: flex-start;
+}
+.catalogNav button span {
+  text-align: left;
+}
+.catalogNav button.chosen span {
+  color: var(--deep);
+}
+.erRow small {
+  max-width: 48%;
+}
+.erHead {
+  background: linear-gradient(110deg, var(--tint), var(--pale));
+}
+.attrTable {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  box-shadow: 0 0 0 1px var(--line2);
+  border-radius: 12px;
+}
+.attrTable button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 48px 30% auto;
+  text-align: left;
+  justify-content: stretch;
+  gap: 10px;
+  padding: 12px;
+  border-bottom: 1px solid var(--line2);
+  align-items: start;
+}
+.attrTable button:disabled {
+  opacity: 1;
+  cursor: text;
+}
+.attrTable :is(code, b) {
+  user-select: text;
+  -webkit-user-select: text;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font: 12px/1.6 var(--mono);
+}
+.attrTable b {
+  color: var(--code);
+  font-weight: 600;
+}
+.attrTable code {
+  color: var(--dim);
+}
+.attrTable button:hover {
+  background: var(--faint);
+}
+.attrTable span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.attrTable button.marked {
+  background: var(--pale);
+}
+.attrTable input {
+  accent-color: var(--accent);
+  pointer-events: none;
+}
+.lab:has(.observer) {
+  height: auto;
+  max-height: calc(90vh - 68px);
+}

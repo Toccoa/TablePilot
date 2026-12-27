@@ -1,0 +1,2 @@
+*.sh text eol=lf
+frontend/public/licenses/big-integer.txt -text whitespace=cr-at-eol

@@ -1,0 +1,352 @@
+.flowPage {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.flowPage small,
+.flowPage h4 span,
+.taskCenter nav span {
+  color: var(--dim);
+  font-size: 11px;
+  font-weight: 400;
+}
+.flowCanvas {
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 23% minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--base);
+}
+.flowCanvas aside {
+  min-height: 0;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 10px;
+}
+.flowCanvas aside label,
+.taskCenter .flex > label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 9px;
+  background: var(--faint);
+  padding: 0 8px;
+  color: var(--dim);
+}
+.lab .flowCanvas label input,
+.taskCenter .flex label input {
+  background: transparent;
+  border: 0;
+  width: 100%;
+  min-width: 0;
+}
+.flowCanvas nav {
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.flowCanvas nav button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  padding: 10px 9px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+.flowCanvas nav svg {
+  width: 15px;
+  color: var(--deep);
+  flex-shrink: 0;
+}
+.flowCanvas nav span {
+  flex: 1;
+}
+.flowCanvas nav small {
+  display: block;
+  margin-top: 3px;
+}
+.flowCanvas nav button:hover,
+.taskCenter nav button:hover {
+  background: var(--faint);
+}
+.flowCanvas nav button.here,
+.taskCenter nav button.here {
+  color: var(--deep);
+  background: var(--pale);
+}
+.flowCanvas .flowBoard {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr;
+  background-color: var(--faint);
+  background-image: radial-gradient(var(--line) 0.8px, transparent 0.9px);
+  background-size: 14px 14px;
+  min-height: 0;
+  min-width: 0;
+  padding: 16px;
+}
+.flowWing {
+  min-width: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 2px;
+}
+.flowHub i {
+  width: 19px;
+}
+.flowWing h4 {
+  margin-top: auto !important;
+}
+.flowWing > *:last-child {
+  margin-bottom: auto;
+}
+.flowWing:has(button:nth-child(5)) h4 {
+  margin-top: 0 !important;
+}
+.flowWing h4 {
+  font-size: 12px;
+  margin: 0;
+  padding: 6px 0;
+}
+.flowWing h4 span {
+  margin-left: 5px;
+}
+.flowWing button,
+.flowHub article {
+  flex-shrink: 0;
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--base);
+  padding: 13px;
+  font-size: 13px;
+  box-shadow: 0 3px 9px #132e4a06;
+}
+.flowWing button:hover {
+  border-color: var(--deep);
+}
+.flowWing button .guessed {
+  color: #c78331;
+}
+.flowHub {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 4px;
+}
+.flowHub > svg {
+  width: 19px;
+  flex-shrink: 0;
+  color: var(--deep);
+}
+.flowHub article {
+  border-color: #498af7;
+  box-shadow: 0 5px 20px #2371db18;
+  justify-items: start;
+  flex: 1;
+  gap: 9px;
+  padding: 17px;
+  overflow-wrap: anywhere;
+}
+.flowHub article svg,
+.flowHub button,
+.activePin svg {
+  color: var(--deep);
+}
+.flowHub strong {
+  font:
+    600 15px ui-monospace,
+    monospace;
+}
+.flowHub button {
+  padding: 6px 0 0;
+  font-size: 12px;
+}
+.flowCanvas aside,
+.flowCanvas nav,
+.flowWing button > * {
+  min-width: 0;
+}
+.taskCenter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.taskCenter nav {
+  display: flex;
+  gap: 5px;
+  border-bottom: 1px solid var(--line2);
+  padding-bottom: 10px;
+}
+.taskCenter nav button {
+  font-size: 12px;
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+.taskCenter .textBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.taskCenter nav span {
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.taskCenter .copyTasks:empty {
+  display: none;
+}
+.taskCenter .copyTasks article strong {
+  font-size: 12px;
+  background: var(--pale);
+  padding: 3px 8px;
+  border-radius: 7px;
+}
+.taskCenter [data-state='完成'] strong {
+  color: #12916a !important;
+  background: #12aa7814 !important;
+}
+.taskCenter [data-state='待核实'] strong,
+.taskCenter [data-state='未完成'] strong,
+.taskCenter [data-state='暂停'] strong {
+  color: #bd7b27 !important;
+  background: #fa901415 !important;
+}
+.drillBox,
+.taskEmpty {
+  display: grid;
+  justify-items: start;
+  gap: 9px;
+  padding: 18px;
+  background: var(--faint);
+  border: 1px solid var(--line2);
+  border-radius: 14px;
+}
+.taskEmpty {
+  justify-items: center;
+  padding: 38px;
+  color: var(--dim);
+}
+.gridScroll:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--deep);
+}
+.dataGrid .currentColumn {
+  color: var(--deep);
+  box-shadow: inset 0 -2px 0 var(--deep);
+}
+.keepFirst .dataGrid tr[data-index] td:nth-child(2),
+.keepFirst .dataGrid thead th:nth-child(2) {
+  position: sticky;
+  left: 46px;
+  z-index: 1;
+  background: var(--base);
+  max-width: 220px;
+  box-shadow: 4px 0 8px #051d3010;
+}
+.keepFirst .dataGrid.virtualRows tr[data-index] td:nth-child(2),
+.keepFirst .dataGrid.virtualRows thead th:nth-child(2) {
+  left: 54px;
+}
+.keepFirst .dataGrid thead th:nth-child(2) {
+  z-index: 3;
+  background: var(--faint);
+}
+.keepFirst .dataGrid td {
+  scroll-margin-left: 262px;
+}
+.keepFirst .dataGrid tr[data-index] td.selected:nth-child(2) {
+  box-shadow: inset 0 0 0 2px #4794f4;
+}
+.editor .cm-foldGutter {
+  color: var(--muted);
+  min-width: 16px;
+}
+.editor .cm-foldGutter span:hover {
+  color: var(--deep);
+}
+.editor .cm-foldPlaceholder {
+  border-radius: 5px;
+  background: var(--pale);
+  border-color: var(--line);
+  color: var(--deep);
+}
+@media (max-width: 1120px) {
+  .lab .labNav .segments button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .flowHub > svg {
+    width: 13px;
+  }
+  .flowHub article {
+    padding: 12px;
+  }
+}
+.jobPath {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--dim);
+}
+.jobPath summary {
+  cursor: pointer;
+}
+.jobPath small {
+  user-select: text;
+}
+.taskCenter article .grow {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.perfReview {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, currentColor 2%, transparent);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+.perfReview summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.perfReview small {
+  display: block;
+  margin-top: 7px;
+  line-height: 1.55;
+}
+.perfList {
+  max-height: 200px;
+  overflow: auto;
+  margin-top: 6px;
+}
+.perfList table {
+  font-size: 11px;
+  width: 100%;
+  border-spacing: 0;
+  white-space: nowrap;
+}
+.perfList td,
+.perfList th {
+  padding: 6px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+.perfList td:nth-child(2),
+.perfList th:nth-child(2) {
+  text-align: left;
+}

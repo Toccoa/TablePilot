@@ -1,0 +1,153 @@
+dialog:has(.studio) {
+  width: min(790px, 92vw);
+}
+dialog .studio {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-height: calc(90vh - 148px);
+  overflow: auto;
+}
+.studio .flex {
+  gap: 10px;
+}
+.studio .segments {
+  align-self: flex-start;
+}
+.studio input:not([type='checkbox']),
+.studio select,
+.sshForm input {
+  min-width: 0;
+  font:
+    13px JB,
+    monospace;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--base);
+  padding: 0 10px;
+  color: var(--text);
+}
+.studio input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: auto;
+}
+.studio input:disabled {
+  opacity: 0.52;
+}
+.studio .spec {
+  display: grid;
+  grid-template-columns: 1fr 1fr 34px 34px 1fr 30px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 9px;
+}
+.studio .labels,
+.studio small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.studio .fieldList {
+  overflow: auto;
+  min-height: 98px;
+  padding: 14px 12px 4px;
+  background: var(--faint);
+  border-radius: 12px;
+}
+.studio .fieldList label {
+  min-width: 0;
+}
+.studio .fieldList label input:last-child {
+  width: 100%;
+}
+.studio .textBtn {
+  align-self: flex-start;
+  color: var(--deep);
+}
+.studio .codeblock {
+  white-space: pre-wrap;
+  overflow: auto;
+  min-height: 60px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.studio > label > input {
+  margin-left: 10px;
+}
+.cm-tooltip-autocomplete .cm-completionDetail {
+  font-size: 11px;
+  opacity: 0.72;
+  margin-left: 16px;
+  font-style: normal;
+}
+.sshForm {
+  background: var(--faint);
+  border-radius: 12px;
+  padding: 12px;
+}
+.sshForm .flex {
+  display: grid;
+  grid-template-columns: 1.4fr 85px 1fr;
+  gap: 12px;
+}
+.sshForm label,
+.sshForm input {
+  min-width: 0;
+  width: 100%;
+}
+.sshForm small {
+  display: block;
+  margin-top: 10px;
+  line-height: 1.6;
+  color: var(--dim);
+}
+dialog:has(.sshForm) .body {
+  max-height: calc(90vh - 142px);
+  overflow: auto;
+}
+.studio .scopeBox {
+  border-radius: 12px;
+  background: var(--faint);
+  padding: 16px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.studio.transfer .importSample {
+  flex-shrink: 0;
+}
+.studio.transfer .codeblock {
+  margin: 0;
+  min-height: 42px;
+  max-height: 145px;
+}
+.studio.transfer .hint {
+  margin: 0;
+  line-height: 1.6;
+}
+.studio.transfer .segments button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.studio.transfer .importSettings {
+  gap: 16px;
+}
+.studio.transfer .importSample select {
+  max-width: 210px;
+}
+.studio.transfer .failure {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1160px) {
+  .browser .tools > .target {
+    max-width: 140px;
+    overflow: hidden;
+  }
+  .browser .tools > .textBtn {
+    padding-inline: 6px;
+    white-space: nowrap;
+  }
+}

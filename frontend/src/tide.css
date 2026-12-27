@@ -1,0 +1,129 @@
+.prism .lineageMap {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  background: var(--faint);
+  min-width: 0;
+}
+.lineageMap .mapViewport {
+  display: block;
+  overflow: auto;
+  max-height: 29vh;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background-color: var(--base);
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 13px 13px;
+}
+.lineageMap .mapNode {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  position: absolute;
+  border: 1px solid var(--line);
+  width: 162px;
+  height: 44px;
+  padding: 3px 10px;
+  border-radius: 9px;
+  background: var(--base);
+  box-shadow: 0 2px 5px #2446700c;
+  gap: 0;
+}
+.lineageMap .mapNode span {
+  max-width: 140px;
+  font:
+    600 12px ui-monospace,
+    monospace;
+}
+.lineageMap .mapNode small {
+  font-size: 10px;
+}
+.lineageMap .mapNode.focused {
+  border-color: #3897ff;
+  box-shadow: 0 0 0 3px var(--tint);
+  color: var(--deep);
+}
+.lineageMap .mapNode:hover {
+  border-color: var(--deep);
+}
+.lineageMap .mapCode {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--deep);
+  font-size: 12px;
+  justify-content: space-between;
+}
+.lineageMap .mapCode code {
+  padding: 3px;
+  background: none;
+  border: 0;
+  min-width: 0;
+  text-align: left;
+}
+.lineageMap .mapCode svg {
+  flex-shrink: 0;
+}
+.prism:has(.lineageMap) {
+  max-height: 72vh;
+}
+dialog.wide:has(.lineageMap) {
+  width: min(820px, 93vw);
+}
+
+.patchPair {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 3px;
+}
+.patchPair code {
+  padding: 4px 8px;
+  line-height: 1.5;
+  border-radius: 5px;
+}
+.patchPair .removed {
+  background: #e4595911;
+}
+.patchPair .removed b,
+.patchPair .removed::before {
+  color: #c75353;
+  background: #f16f6f14;
+}
+.patchPair .removed::before {
+  content: '− ';
+  font-weight: bold;
+}
+.patchPair .added {
+  background: #00ab6610;
+}
+.patchPair .added b,
+.patchPair .added::before {
+  color: #159b72;
+  background: #199f7d16;
+}
+.patchPair .added::before {
+  content: '+ ';
+  font-weight: bold;
+}
+.commitReview {
+  background: var(--faint);
+  padding: 12px;
+  border-radius: 12px;
+  display: grid;
+  gap: 7px;
+  overflow-wrap: anywhere;
+}
+.commitReview input {
+  flex: 1;
+}
+.scopeBox .flex > .textBtn {
+  white-space: nowrap;
+}
+dialog.wide:has(.patchPair) {
+  width: min(940px, 94vw);
+}
+.scopeBox:has(.commitReview) .scopeSplit > div {
+  max-height: 21vh;
+}

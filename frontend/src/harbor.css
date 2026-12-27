@@ -1,0 +1,213 @@
+.scopeBox {
+  display: grid;
+  gap: 12px;
+}
+.scopeBox input[type='checkbox'] {
+  width: 14px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0;
+  accent-color: var(--deep);
+}
+.scopeSplit {
+  display: grid;
+  grid-template-columns: 36% 64%;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.scopeSplit > div {
+  overflow: auto;
+  max-height: 31vh;
+  min-height: 125px;
+  padding: 6px;
+}
+.scopeSplit > div + div {
+  border-left: 1px solid var(--line);
+}
+.scopeSplit > div > div {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 7px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+.scopeSplit button {
+  text-align: left;
+  flex: 1;
+}
+.scopeSplit .current {
+  background: var(--tint);
+  color: var(--deep);
+}
+.scopeSplit b {
+  color: var(--keyword);
+}
+.scopeSplit code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.copyTasks {
+  display: grid;
+  gap: 12px;
+}
+.copyTasks article {
+  padding: 16px;
+  background: var(--base);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.copyTasks progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin: 15px 0 8px;
+  accent-color: #187be8;
+}
+.copyTasks strong {
+  color: var(--deep);
+  white-space: nowrap;
+}
+.copyProof {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+.copyProof input {
+  flex: 1;
+}
+.copyTasks button {
+  font-size: 12px;
+  color: var(--deep);
+}
+.vault .nativeTool {
+  gap: 12px;
+}
+.vault .nativeTool input:not([type='checkbox']) {
+  flex: 1;
+}
+.vault .nativePath {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.nativePath input {
+  width: 14px;
+}
+.vault > .segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.vault > .segments button {
+  padding: 5px 8px;
+}
+dialog.wide:has(.scopeBox) {
+  width: min(810px, 92vw);
+}
+dialog.wide:has(.vault) {
+  width: min(670px, 92vw);
+}
+.scopeSplit {
+  grid-template-columns: minmax(155px, 31%) minmax(0, 1fr);
+}
+.scopeSplit > div + div > div {
+  align-items: baseline;
+  line-height: 1.7;
+}
+.scopeSplit code {
+  font-size: 12px;
+}
+.scopeSplit > div + div small {
+  color: var(--dim);
+  min-width: 2em;
+  text-align: right;
+}
+.scopeSplit b {
+  background: var(--tint);
+  border-radius: 4px;
+}
+.copyTasks progress {
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  background: var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.copyTasks progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.copyTasks progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #4bb8eb, #1676ec);
+}
+.copyTasks article:has(.copyProof) {
+  border-color: var(--deep);
+}
+.fieldGraph {
+  display: grid;
+  gap: 9px;
+  padding: 14px;
+  background: var(--faint);
+  border-radius: 12px;
+}
+.fieldGraph > div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.fieldGraph code {
+  background: var(--base);
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.fieldGraph strong {
+  color: var(--deep);
+}
+.toolTasks:empty {
+  display: none;
+}
+.toolTasks article {
+  display: grid;
+  gap: 6px;
+}
+.toolTasks p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--dim);
+}
+.vault .schedule {
+  background: var(--faint);
+  padding: 12px;
+  border-radius: 12px;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.schedule small {
+  grid-column: span 2;
+}
+dialog.wide:has(.fieldGraph) {
+  width: min(720px, 92vw);
+}
+.prism .refList button {
+  justify-content: flex-start;
+  align-items: baseline;
+  white-space: pre-wrap;
+  line-height: 1.65;
+}
+.prism .refList button code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.prism .refList button small {
+  min-width: 1.6em;
+  text-align: right;
+}
+.fieldGraph > div code {
+  overflow-wrap: anywhere;
+}
