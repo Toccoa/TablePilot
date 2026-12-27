@@ -29,7 +29,7 @@ SQLite 在线备份使用 32 至 256 页的自适应步骤。测试观察到慢�
 
 ## 复现
 
-`TP_WORKLOAD_DETAIL=1 TP_PRESSURE_ALIGN=1 bash scripts/test-workload.sh --phase-low` 复跑正常压力。增加 `TP_DROP_THIRD=1` 可复跑两窗的丢应答对照。探针打点只用于测试构建。本次修复纳入 [v0.5.1-rc.1](releases/v0.5.1-rc.1.md)。本轮只执行有时间上限的短测。
+`TP_WORKLOAD_DETAIL=1 TP_PRESSURE_ALIGN=1 bash scripts/test-workload.sh --phase-low` 复跑正常压力。增加 `TP_DROP_THIRD=1` 可复跑两窗的丢应答对照。探针打点只用于测试构建。本次修复纳入 [v0.5.1-rc.2](releases/v0.5.1-rc.2.md)。本轮只执行有时间上限的短测。
 
 ## 回归
 

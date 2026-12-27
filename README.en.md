@@ -1,6 +1,6 @@
 # TablePilot
 
-[中文](README.md) · [Test candidate](https://github.com/Toccoa/TablePilot/releases/tag/v0.5.1-rc.1) · [Contributing](CONTRIBUTING.md)
+[中文](README.md) · [Test candidate](https://github.com/Toccoa/TablePilot/releases/tag/v0.5.1-rc.2) · [Contributing](CONTRIBUTING.md)
 
 TablePilot is a local desktop workbench for MySQL, PostgreSQL, and SQLite. It combines a multi-window SQL editor, editable result grids, schema comparison, database lineage, and a task center for migration, export, and recovery. It ships with a disposable SQLite sample so you can try it without a server.
 
@@ -10,4 +10,4 @@ The current candidate offers a DMG and ZIP for Apple Silicon and a Windows x64 i
 
 Build on macOS with the Go version in go.mod, Node.js 24, npm, and Xcode Command Line Tools. Run npm --prefix frontend ci, then ./scripts/build-macos.sh. NSIS 3 is required to build the Windows installer.
 
-[Release notes](docs/releases/v0.5.1-rc.1.md) · [Security policy](SECURITY.md) · [MIT](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.txt)
+[Release notes](docs/releases/v0.5.1-rc.2.md) · [Security policy](SECURITY.md) · [MIT](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.txt)

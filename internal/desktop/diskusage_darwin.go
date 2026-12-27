@@ -4,6 +4,7 @@ package desktop
 
 /*
 #include <libproc.h>
+#include <AvailabilityMacros.h>
 #include <sys/resource.h>
 #include <mach/mach_time.h>
 #include <unistd.h>
@@ -15,7 +16,9 @@ typedef struct {
 
 static int tail_self(tail_usage *out, mach_timebase_info_data_t *base) {
  if (mach_timebase_info(base) != KERN_SUCCESS) return -1;
-#ifdef RUSAGE_INFO_V6
+ // Older SDKs advertise V6 but do not declare ri_page_wait_time_mach.
+ // The V4 counters below cover the metrics shown in the desktop app.
+#if defined(RUSAGE_INFO_V6) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 270200
  struct rusage_info_v6 info = {0};
  if (proc_pid_rusage(getpid(), RUSAGE_INFO_V6, (rusage_info_t *)&info)==0) {
   out->read=info.ri_diskio_bytesread;
