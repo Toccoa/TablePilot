@@ -25,7 +25,7 @@
     "node-sql-parser": "^5.4.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "simple-icons": "^15.0.0",
+    "simple-icons": "^16.41.0",
     "sql-formatter": "^15.6.0"
   },
   "devDependencies": {
