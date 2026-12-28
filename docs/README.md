@@ -2,7 +2,7 @@
 
 [0.5.1 性能诊断、长测与兼容性说明](22-stability-051.md) · [双窗口超时修复与短测](23-delivery-051.md) · [后端尾延迟与读取优化](24-tail-051.md) · [资源竞争短测与导出优化](25-pressure-051.md) · [前台查询与后台调度](26-workload-051.md) · [后台恢复与发布验证](27-resume-051.md) · [后台优先级与极端 CPU 复测](28-priority-051.md) · [前台查询让步与发布剩余项](29-foreground-051.md) · [macOS 查询阶段对照短测](30-query-phases-051.md) · [结果拉取延迟复测](31-result-pull-051.md) · [原生回传与备份阶段复测](32-native-reply-backup-051.md) · [结果重取与备份长尾复测](33-query-replay-051.md)
 
-[v0.5.1-rc.3 发布说明](releases/v0.5.1-rc.3.md) · [正式发布前验收清单](releases/v0.5.1-release-checklist.md) · [正式发布前已知问题](releases/v0.5.1-known-issues.md) · [Windows 实机验收手册](releases/v0.5.1-windows-acceptance.md) · [结果记录模板](../scripts/windows/acceptance-record.template.md) · [使用速查](quick-reference.md) · [Windows 实机验证](../scripts/windows/validation.txt)
+[v0.5.1-rc.3 发布说明](releases/v0.5.1-rc.3.md) · [正式发布前验收清单](releases/v0.5.1-release-checklist.md) · [正式发布剩余事项总表](releases/v0.5.1-remaining-work.md) · [正式发布前已知问题](releases/v0.5.1-known-issues.md) · [Windows 实机验收手册](releases/v0.5.1-windows-acceptance.md) · [结果记录模板](../scripts/windows/acceptance-record.template.md) · [使用速查](quick-reference.md) · [Windows 实机验证](../scripts/windows/validation.txt)
 
 [0.5.0 最终压测报告与发布评估](21-release-050.md)
 
