@@ -5,6 +5,7 @@ TablePilot  |  Windows x64 实机验证
 先从可信渠道核对验证包的 SHA-256，再解压到可写目录。包内的 kit.json 仅用于核对文件一致性。
 以普通用户打开 64 位 Windows PowerShell 5.1 或 PowerShell 7，进入本目录。
 需要已有 WebView2 Runtime。若企业策略阻止未签名程序或脚本，请按组织的审核流程处理。
+每台机器和每个全新测试账号填写一份 ACCEPTANCE-RECORD.md。已公开的 rc.3 验证包如未附带该文件，请从仓库 scripts/windows/acceptance-record.template.md 获取。详细步骤见 docs/releases/v0.5.1-windows-acceptance.md。
 
 第一步  预检
 .\verify-windows.ps1

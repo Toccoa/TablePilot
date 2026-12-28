@@ -28,6 +28,7 @@ try {
     ["verify-windows.ps1", "verify-windows.ps1"],
     ["validation.txt", "README.txt"],
     ["backup-task.ps1", "backup-task.ps1"],
+    ["acceptance-record.template.md", "ACCEPTANCE-RECORD.md"],
   ]) {
     const text = fs.readFileSync("scripts/windows/" + source, "utf8");
     fs.writeFileSync(
