@@ -51,6 +51,7 @@
 - [ ] 没有使用真实业务库、生产凭据或个人文件。
 - [ ] 未关闭系统安全策略或受管设备策略。
 - [ ] 未传入 `-SoakMinutes`，未运行长稳测试和定时备份任务。
+- [ ] 正式签名候选的签名者、证书指纹和时间戳证书与预期发布身份一致。
 
 ## 4. 脚本命令与原始报告
 
@@ -65,16 +66,23 @@
 | 报告字段 | 实际值 |
 | --- | --- |
 | `setupSignature` | 例如 `NotSigned` 或签名者身份 |
+| `setupSigner`、`setupSignerThumbprint` | 安装器签名者主题与证书指纹 |
+| `setupTimestamp`、`setupTimestampThumbprint` | 安装器时间戳证书主题与指纹，没有则为空 |
 | `appSignature` |  |
+| `appSigner`、`appSignerThumbprint` | 应用签名者主题与证书指纹 |
+| `appTimestamp`、`appTimestampThumbprint` | 应用时间戳证书主题与指纹，没有则为空 |
 | `cleanup` | 例如 `uninstalled` |
 | `manual` | 例如 `operator confirmed`、`incomplete`、`failed` |
 | `windowRecovery` | 例如 `passed` |
 | `windowRestoreMs` | 三次耗时，从 JSON 原样抄录 |
 | `webView2ProcessesAfterRestore` | 三次进程数，从 JSON 原样抄录 |
+| `samples`、`peakWorkingSetMiB`、`peakHandles` | 可选观察的样本数、主进程峰值资源 |
+| `webView2Samples`、`peakWebView2Processes` | 子进程覆盖样本与进程数峰值 |
+| `peakWebView2WorkingSetMiB`、`peakWebView2Handles` | WebView2 后代进程工作集合计峰值与句柄合计峰值 |
 | `failedStep` | 为空或填写具体阶段 |
 | `releaseAcceptance` | `not requested` / `passed` / `incomplete` |
 
-未签名 rc.3 只使用前两条命令。`-Release` 要求真实 Authenticode 签名，不能用于登记 rc.3 为正式验收通过。
+未签名 rc.3 只使用前两条命令。`-Release` 要求安装器与应用的 Authenticode 状态有效且带时间戳证书，不能用于登记 rc.3 为正式验收通过。已公开的 rc.3 验证包只记录签名状态，不包含签名者、时间戳和 WebView2 后代进程资源字段；后续重建的验证包会输出这些字段。资源合计可能包含共享页，适合观察趋势，不能当作独占物理内存。
 
 ## 5. 首次启动与窗口体验
 

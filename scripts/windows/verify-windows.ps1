@@ -10,8 +10,13 @@ $reportPath = Join-Path $PSScriptRoot ("TablePilot-{0:yyyyMMdd-HHmmss}-{1}.json"
 $report = [ordered]@{
     version = ''; mode = 'preflight'; result = 'FAIL'; build = ''; webView2 = ''
     checks = @(); failedStep = ''; cleanup = 'not installed'; manual = 'not performed'
-    setupSignature = ''; appSignature = ''; soakMinutes = $SoakMinutes
+    setupSignature = ''; setupSigner = ''; setupSignerThumbprint = ''
+    setupTimestamp = ''; setupTimestampThumbprint = ''; appSignature = ''
+    appSigner = ''; appSignerThumbprint = ''; appTimestamp = ''
+    appTimestampThumbprint = ''; soakMinutes = $SoakMinutes
     samples = 0; peakWorkingSetMiB = 0; peakHandles = 0; longPaths = 'unknown'
+    webView2Samples = 0; peakWebView2Processes = 0; peakWebView2WorkingSetMiB = 0
+    peakWebView2Handles = 0
     windowRecovery = 'not performed'; windowRestoreMs = @()
     webView2ProcessesAfterRestore = @(); scenarioResults = [ordered]@{}
     releaseAcceptance = 'not requested'
@@ -46,6 +51,55 @@ function Registrations {
 }
 function App-Running { return $null -ne (Get-Process -Name TablePilot -ErrorAction SilentlyContinue) }
 function Hash-Of([string]$path) { return (Get-FileHash -Algorithm SHA256 -LiteralPath $path).Hash }
+function Get-SignatureDetails([string]$Path) {
+    $signature = Get-AuthenticodeSignature -LiteralPath $Path
+    $signer = ''; $signerThumbprint = ''; $timestamp = ''; $timestampThumbprint = ''
+    if ($null -ne $signature.SignerCertificate) {
+        $signer = [string]$signature.SignerCertificate.Subject
+        $signerThumbprint = [string]$signature.SignerCertificate.Thumbprint
+    }
+    if ($null -ne $signature.TimeStamperCertificate) {
+        $timestamp = [string]$signature.TimeStamperCertificate.Subject
+        $timestampThumbprint = [string]$signature.TimeStamperCertificate.Thumbprint
+    }
+    return [pscustomobject]@{
+        Status = [string]$signature.Status; Signer = $signer
+        SignerThumbprint = $signerThumbprint; Timestamp = $timestamp
+        TimestampThumbprint = $timestampThumbprint
+    }
+}
+function Get-WebView2Descendants([int]$RootProcessId) {
+    $all = @(Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'")
+    if ($all.Count -eq 0) { return @() }
+    $matched = @{}
+    $pending = [System.Collections.Generic.Queue[int]]::new()
+    $pending.Enqueue($RootProcessId)
+    while ($pending.Count -gt 0) {
+        $parentId = $pending.Dequeue()
+        foreach ($process in $all) {
+            $childProcessId = [int]$process.ProcessId
+            if (([int]$process.ParentProcessId -eq $parentId) -and !$matched.ContainsKey($childProcessId)) {
+                $matched[$childProcessId] = $process
+                $pending.Enqueue($childProcessId)
+            }
+        }
+    }
+    return @($matched.Values)
+}
+function Get-WebView2Usage([int]$RootProcessId) {
+    $processes = @(Get-WebView2Descendants -RootProcessId $RootProcessId)
+    $bytes = [long]0
+    $handles = [int]0
+    foreach ($process in $processes) {
+        $bytes += [long]$process.WorkingSetSize
+        $handles += [int]$process.HandleCount
+    }
+    return [pscustomobject]@{
+        Count = $processes.Count
+        WorkingSetMiB = [math]::Round($bytes / 1MB,2)
+        Handles = $handles
+    }
+}
 function Test-WindowRecovery([Diagnostics.Process]$gui) {
     Add-Type -Namespace TablePilotQA -Name Window -MemberDefinition @'
 [System.Runtime.InteropServices.DllImport("user32.dll")]
@@ -71,7 +125,7 @@ public static extern bool IsIconic(System.IntPtr hwnd);
             !$gui.HasExited -and ![TablePilotQA.Window]::IsIconic($hwnd) -and $gui.Responding
         } "Window responsive after restore cycle $i"
         $report.windowRestoreMs += [long]$watch.ElapsedMilliseconds
-        $count = @(Get-CimInstance Win32_Process -Filter ("Name='msedgewebview2.exe' AND ParentProcessId=" + $gui.Id)).Count
+        $count = (Get-WebView2Usage -RootProcessId ([int]$gui.Id)).Count
         $report.webView2ProcessesAfterRestore += $count
         Check ($count -gt 0) "WebView2 still attached after restore cycle $i"
     }
@@ -107,8 +161,16 @@ try {
     $setup = Join-Path $PSScriptRoot ("TablePilot-{0}-Windows-x64-Setup.exe" -f $kit.version)
     $step = 'Installer SHA256'
     Check ((Hash-Of $setup) -eq $kit.setupSHA256) $step
-    $report.setupSignature = [string](Get-AuthenticodeSignature -LiteralPath $setup).Status
-    if ($RequireSigned) { Check ($report.setupSignature -eq 'Valid') 'Installer signature' }
+    $setupSignature = Get-SignatureDetails -Path $setup
+    $report.setupSignature = $setupSignature.Status
+    $report.setupSigner = $setupSignature.Signer
+    $report.setupSignerThumbprint = $setupSignature.SignerThumbprint
+    $report.setupTimestamp = $setupSignature.Timestamp
+    $report.setupTimestampThumbprint = $setupSignature.TimestampThumbprint
+    if ($RequireSigned) {
+        Check ($report.setupSignature -eq 'Valid' -and $report.setupSigner -ne '') 'Installer signature'
+        Check ($report.setupTimestamp -ne '') 'Installer timestamp certificate'
+    }
     $dir = Join-Path $env:LOCALAPPDATA 'Programs\TablePilot'
     $app = Join-Path $dir 'TablePilot.exe'
     $remove = Join-Path $dir 'Uninstall.exe'
@@ -147,8 +209,16 @@ try {
         Check ($reg.Count -gt 0 -and $reg[0].Version -eq $kit.version -and $reg[0].Path -eq $app) 'Uninstall registration and version'
         $uninstallHash = Hash-Of $remove
         $owned = $true
-        $report.appSignature = [string](Get-AuthenticodeSignature -LiteralPath $app).Status
-        if ($RequireSigned) { Check ($report.appSignature -eq 'Valid') 'Application signature' }
+        $appSignature = Get-SignatureDetails -Path $app
+        $report.appSignature = $appSignature.Status
+        $report.appSigner = $appSignature.Signer
+        $report.appSignerThumbprint = $appSignature.SignerThumbprint
+        $report.appTimestamp = $appSignature.Timestamp
+        $report.appTimestampThumbprint = $appSignature.TimestampThumbprint
+        if ($RequireSigned) {
+            Check ($report.appSignature -eq 'Valid' -and $report.appSigner -ne '') 'Application signature'
+            Check ($report.appTimestamp -ne '') 'Application timestamp certificate'
+        }
         $step = 'Start menu shortcut target'
         Check ((Test-Path -LiteralPath $link) -and (New-Object -ComObject WScript.Shell).CreateShortcut($link).TargetPath -eq $app) $step
         $step = 'Start application'
@@ -161,7 +231,7 @@ try {
             } 'Responsive window and local profile catalog'
             Check (!(Test-Path -LiteralPath $sample)) 'Clean start created no demo database'
             Wait-Check {
-                $null -ne (Get-CimInstance Win32_Process -Filter ("Name='msedgewebview2.exe' AND ParentProcessId=" + $gui.Id))
+                (Get-WebView2Usage -RootProcessId ([int]$gui.Id)).Count -gt 0
             } 'WebView2 child process'
             if ($ShortCheck) {
                 $step = 'Window minimize and restore'
@@ -177,12 +247,23 @@ try {
                     $mib = [math]::Round($gui.WorkingSet64 / 1MB,2)
                     $report.peakWorkingSetMiB = [math]::Max([double]$report.peakWorkingSetMiB,[double]$mib)
                     $report.peakHandles = [math]::Max([int]$report.peakHandles,[int]$gui.HandleCount)
-                    [pscustomobject]@{utc=[DateTime]::UtcNow.ToString('o'); workingSetMiB=$mib; handles=$gui.HandleCount; cpuSeconds=$gui.TotalProcessorTime.TotalSeconds} |
+                    $webUsage = Get-WebView2Usage -RootProcessId ([int]$gui.Id)
+                    if ($webUsage.Count -gt 0) { $report.webView2Samples++ }
+                    $report.peakWebView2Processes = [math]::Max([int]$report.peakWebView2Processes,[int]$webUsage.Count)
+                    $report.peakWebView2WorkingSetMiB = [math]::Max([double]$report.peakWebView2WorkingSetMiB,[double]$webUsage.WorkingSetMiB)
+                    $report.peakWebView2Handles = [math]::Max([int]$report.peakWebView2Handles,[int]$webUsage.Handles)
+                    [pscustomobject]@{
+                        utc=[DateTime]::UtcNow.ToString('o'); workingSetMiB=$mib
+                        handles=$gui.HandleCount; cpuSeconds=$gui.TotalProcessorTime.TotalSeconds
+                        webView2Processes=$webUsage.Count; webView2WorkingSetMiB=$webUsage.WorkingSetMiB
+                        webView2Handles=$webUsage.Handles
+                    } |
                       Export-Csv -LiteralPath $csv -Append -NoTypeInformation -Encoding UTF8
                     $report.samples++
                     Start-Sleep -Seconds 10
                 } while ($watch.Elapsed.TotalMinutes -lt $SoakMinutes)
                 Check ($report.samples -ge ($SoakMinutes * 5)) 'Desktop observation sample coverage'
+                Check ($report.webView2Samples -eq $report.samples -and $report.peakWebView2Processes -gt 0) 'WebView2 resource sample coverage'
             }
             if ($Interactive) {
                 $step = 'Manual UI acceptance'

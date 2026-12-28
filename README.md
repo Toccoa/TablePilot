@@ -27,7 +27,7 @@ TablePilot 支持 MySQL、PostgreSQL 和 SQLite。用同一个工作台写 SQL�
 | macOS Apple Silicon | DMG 或 ZIP | 包校验与本地临时签名。未做 Developer ID 签名和公证，旧版 macOS 兼容性待核实。 |
 | Windows 10 / 11 x64 | Setup.exe，或包含同一安装器和实机脚本的 Validation.zip | 需预装 WebView2。已做交叉编译和静态校验，待 Windows 实机验证。 |
 
-当前为测试候选。请先连接可丢弃的测试库。保持系统安全策略开启。Intel Mac、Windows ARM64 和 Linux 暂无经验证的附件。完整说明见 [候选版发布说明](docs/releases/v0.5.1-rc.3.md)、[Windows 实机验收手册](docs/releases/v0.5.1-windows-acceptance.md) 和 [结果记录模板](scripts/windows/acceptance-record.template.md)。
+当前为测试候选。请先连接可丢弃的测试库。保持系统安全策略开启。Intel Mac、Windows ARM64 和 Linux 暂无经验证的附件。完整说明见 [候选版发布说明](docs/releases/v0.5.1-rc.3.md)、[正式发布前已知问题](docs/releases/v0.5.1-known-issues.md)、[Windows 实机验收手册](docs/releases/v0.5.1-windows-acceptance.md) 和 [结果记录模板](scripts/windows/acceptance-record.template.md)。
 
 ## 从源码构建
 

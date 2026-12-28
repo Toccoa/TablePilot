@@ -75,6 +75,7 @@ cancelAndResume
 .\verify-windows.ps1 -Release -Run -ShortCheck -Interactive
 
 -Release 要求安装器与安装后的程序均有有效 Authenticode 签名，并完成自动短测、人工场景与安全卸载。核对 JSON 中 releaseAcceptance 为 passed 后归档。候选未签名包可使用首条命令做兼容性检查。
+重新生成的验证包会记录签名者主题、证书指纹和时间戳证书，并在 -Release 下检查时间戳是否存在。仍需人工把签名身份与预期发布证书比对。
 
 本候选已知限制
 本包未在 Windows 10 或 11 x64 实机运行。WebView2 需预先安装，安装器不联网获取运行时。
