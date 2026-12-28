@@ -49,4 +49,7 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: sudo apt-get update && sudo apt-get install -y nsis zip unzip
       - run: npm --prefix frontend ci
+      - name: Test Windows validation script
+        shell: pwsh
+        run: ./scripts/windows/test-verify-windows.ps1
       - run: ./scripts/build-windows.sh
