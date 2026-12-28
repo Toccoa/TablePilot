@@ -11,6 +11,20 @@ static WKWebView *web(NSView *view){
  for(NSView *sub in view.subviews){ WKWebView *found=web(sub);if(found)return found; }
  return nil;
 }
+static BOOL hasWorkspaceChrome(int wanted){
+ int count=0;
+ for(NSWindow *window in NSApp.windows){
+  if(!window.visible||!web(window.contentView))continue;
+  if(!window.titlebarAppearsTransparent||window.titleVisibility!=NSWindowTitleHidden||
+     !(window.styleMask&NSWindowStyleMaskFullSizeContentView))return NO;
+  for(NSNumber *kind in @[@(NSWindowCloseButton),@(NSWindowMiniaturizeButton),@(NSWindowZoomButton)]){
+   NSButton *button=[window standardWindowButton:kind.unsignedIntegerValue];
+   if(!button||button.hidden)return NO;
+  }
+  count++;
+ }
+ return count==wanted;
+}
 static void capture(int index){
  dispatch_async(dispatch_get_main_queue(), ^{
   for(NSWindow *window in NSApp.windows){
@@ -32,8 +46,18 @@ static void capture(int index){
 */
 import "C"
 
+import "github.com/wailsapp/wails/v3/pkg/application"
+
+func (p *Probe) CheckTitleBar(count int) bool {
+	return application.InvokeSyncWithResult(func() bool { return bool(C.hasWorkspaceChrome(C.int(count))) })
+}
+
 // Only the content of the local fixture WebView is captured.
 func (p *Probe) Snapshot(index int) {
+	if p.Stage() == "blank" && index == 40 || p.Stage() == "welcome" && index == 41 {
+		C.capture(C.int(index))
+		return
+	}
 	if (p.Stage() == "explorer" && index == 37) || (p.Stage() == "prism" && index == 38) || (p.Stage() == "spark" && index == 38) || (p.Stage() == "harbor" && index == 35) || (p.Stage() == "storage" && index == 36) || (p.Stage() == "aurora" && index == 33) || (p.Stage() == "machine" && index == 34) {
 		C.capture(C.int(index))
 		return

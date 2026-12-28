@@ -16,7 +16,7 @@ import (
 // Replace only the system file choosers. Exercise the real stream and storage code.
 func init() {
 	if os.Getenv("TABLEPILOT_SMOKE_STAGE") == "explorer" {
-		sampleSQL += "CREATE VIEW daily_sales AS SELECT date(created_at) AS day, sum(amount) revenue FROM paid_orders GROUP BY 1;CREATE VIEW vip_sales AS SELECT o.amount,c.name FROM paid_orders o JOIN customers c ON o.customer_id=c.id;CREATE VIEW region_report AS SELECT name,sum(amount) AS total FROM vip_sales GROUP BY name;"
+		smokeSQL += "CREATE VIEW daily_sales AS SELECT date(created_at) AS day, sum(amount) revenue FROM paid_orders GROUP BY 1;CREATE VIEW vip_sales AS SELECT o.amount,c.name FROM paid_orders o JOIN customers c ON o.customer_id=c.id;CREATE VIEW region_report AS SELECT name,sum(amount) AS total FROM vip_sales GROUP BY name;"
 	}
 	var fixture, bundle string
 	chooseBundle = func() (string, error) { return bundle, nil }

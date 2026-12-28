@@ -11,6 +11,7 @@ win="$base-Windows-x64"
 ./scripts/build-macos.sh
 ./scripts/build-dmg.sh
 ./scripts/build-windows.sh
+node scripts/check-release-fixtures.mjs build/TablePilot.app/Contents/MacOS/TablePilot build/windows/TablePilot.exe
 files=("$mac.dmg" "$mac.zip" "$win-Setup.exe" "$win-Validation.zip")
 (
  cd build

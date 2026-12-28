@@ -50,6 +50,7 @@ import './atelier.css'
 import './orbit.css'
 import './prism.css'
 import './harbor.css'
+import './welcome.css'
 import { Vault } from './Vault'
 import { ConfigDialog } from './Bundle'
 import { Projects } from './Projects'
@@ -495,8 +496,10 @@ function App({ skipInitialQuery = false }: { skipInitialQuery?: boolean }) {
       .profiles()
       .then((list) => {
         setProfiles(list)
-        const sample = list.find((p) => p.id === 'sample')
-        if (sample) void connect(sample, true)
+        if (import.meta.env.MODE === 'smoke') {
+          const sample = list.find((p) => p.id === 'sample')
+          if (sample) void connect(sample, true)
+        }
       })
       .catch((e) => notify(message(e)))
   }, [])
@@ -772,7 +775,7 @@ function App({ skipInitialQuery = false }: { skipInitialQuery?: boolean }) {
   }, [projects, dbs, filter, active?.id, objects, live, expanded, folded, pending, treeErrors, stars])
   return (
     <main
-      className={(dark ? 'dark ' : '') + (dense ? 'compact' : '')}
+      className={[dark && 'dark', dense && 'compact', mac && 'macChrome'].filter(Boolean).join(' ')}
       style={{ '--sidebar': width + 'px' } as React.CSSProperties}
     >
       <Current />
@@ -784,7 +787,7 @@ function App({ skipInitialQuery = false }: { skipInitialQuery?: boolean }) {
                 <Brand />
                 TablePilot
               </div>
-              <div className="grow" />
+              <div className="grow windowDrag" />
               <Icon label={'收起侧边栏 ' + mod + ' B'} onClick={() => show(false)}>
                 <PanelLeft />
               </Icon>
@@ -906,15 +909,7 @@ function App({ skipInitialQuery = false }: { skipInitialQuery?: boolean }) {
                 treeNodes.length ? (
                   treeNodes
                 ) : (
-                  <div className="empty">
-                    {filter ? (
-                      '没有匹配的对象'
-                    ) : (
-                      <button className="primary" onClick={() => modal('连接')}>
-                        新建连接
-                      </button>
-                    )}
-                  </div>
+                  <div className="empty">{filter ? '没有匹配的对象' : '暂无连接'}</div>
                 )
               ) : panel === 1 ? (
                 tabs
@@ -1034,10 +1029,12 @@ function App({ skipInitialQuery = false }: { skipInitialQuery?: boolean }) {
                 </div>
               ))}
             </div>
-            <Icon label="新建查询" onClick={() => newQuery()}>
-              <Plus />
-            </Icon>
-            <div className="grow" />
+            {connected.length > 0 && (
+              <Icon label="新建查询" onClick={() => newQuery()}>
+                <Plus />
+              </Icon>
+            )}
+            <div className="grow windowDrag" />
             <Icon className="resultDiff" label={'查询结果对比 · ' + mod + ' Shift D'} onClick={openDiff}>
               <Columns3 />
             </Icon>
@@ -1232,21 +1229,36 @@ function App({ skipInitialQuery = false }: { skipInitialQuery?: boolean }) {
             )}
           </div>
           {!active && (
-            <div className="empty home">
-              <Brand />
-              <h2>TablePilot</h2>
-              {connected.length > 0 && (
-                <button className="primary" onClick={() => newQuery()}>
-                  <Plus />
-                  新建查询
-                </button>
-              )}
-              {!windowID && (
-                <button className="outline" onClick={() => modal('连接')}>
-                  新建连接
-                </button>
-              )}
-            </div>
+            <section className="welcome" aria-labelledby="welcome-title">
+              <div className="welcomeMark">
+                <Brand />
+              </div>
+              <h1 id="welcome-title">{connected.length ? '打开一个查询' : '连接你的数据库'}</h1>
+              <p>
+                {connected.length
+                  ? '给已连接的数据源新建一个 SQL 标签。'
+                  : dbs.length
+                    ? '从侧边栏打开已有连接，或添加一个新的数据源。'
+                    : '添加 MySQL、PostgreSQL 连接，或打开一个 SQLite 文件。'}
+              </p>
+              <div className="welcomeActions">
+                {connected.length > 0 && (
+                  <button className="primary" onClick={() => newQuery()}>
+                    <Plus />
+                    新建查询
+                  </button>
+                )}
+                {!windowID && (
+                  <button
+                    className={connected.length ? 'outline' : 'primary'}
+                    onClick={() => modal('连接')}
+                  >
+                    <Database />
+                    新建连接
+                  </button>
+                )}
+              </div>
+            </section>
           )}
           <footer className="statusbar flex">
             {source ? (

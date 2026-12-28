@@ -1,0 +1,82 @@
+/* AppKit draws the traffic lights over the top-left of the client area. */
+.macChrome .sideBrand {
+  height: 88px;
+  padding-top: 22px;
+}
+.macChrome .layout:not(:has(.sidebar)) .tabBar {
+  padding-left: 76px;
+}
+.macChrome .windowDrag {
+  align-self: stretch;
+  min-width: 12px;
+  --wails-draggable: drag;
+}
+.macChrome .sideBrand .brand {
+  --wails-draggable: drag;
+}
+.welcome {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+.welcomeMark {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: var(--base);
+  box-shadow: var(--float);
+}
+.welcomeMark svg {
+  width: 40px;
+  height: 40px;
+}
+.welcome h1 {
+  margin: 20px 0 8px;
+  font-size: 25px;
+  line-height: 1.24;
+  letter-spacing: -0.04em;
+  font-weight: 680;
+  color: var(--ink);
+}
+.welcome p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--dim);
+}
+.welcomeActions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+.welcomeActions button:is(.primary, .outline) {
+  min-width: 124px;
+  height: 38px;
+  padding: 0 16px;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.welcomeActions .outline {
+  background: var(--base);
+  color: var(--ink);
+}
+.welcomeActions .outline:hover {
+  background: var(--ice);
+}
+.welcomeActions svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}

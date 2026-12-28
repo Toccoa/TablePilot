@@ -18,6 +18,11 @@ async function click(selector: string) {
 }
 async function run() {
   const stage = await Call.ByName('main.Probe.Stage')
+  if (stage === 'panes' && /Mac/.test(navigator.platform)) {
+    await until('.cm-content')
+    if (!(await Call.ByName('main.Probe.CheckTitleBar', 2)))
+      throw Error('both macOS windows should retain controls without a separate titlebar')
+  }
   if (stage === 'mixed') return (await import('./mixed')).mixed(true)
   if (stage === 'delivery') {
     await until('.cm-content', 'TPB718X')

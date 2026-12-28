@@ -3,7 +3,6 @@ package desktop
 import (
 	"context"
 	"database/sql"
-	_ "embed"
 	"encoding/json"
 	"errors"
 	"os"
@@ -15,9 +14,6 @@ import (
 	"github.com/zalando/go-keyring"
 	"tablepilot/internal/database"
 )
-
-//go:embed sample.sql
-var sampleSQL string
 
 const vaultName = "TablePilot"
 
@@ -65,7 +61,7 @@ func newService(dir string, headless bool) (*Service, error) {
 	}
 	db.SetMaxOpenConns(1)
 	service := &Service{removing: map[string]bool{}, edits: map[string]*editSession{}, state: db, statePath: path, live: map[string]*database.Source{}, jobs: map[string]*job{}}
-	if err = service.init(dir); err != nil {
+	if err = service.initCatalog(); err != nil {
 		db.Close()
 		return nil, err
 	}
@@ -75,31 +71,8 @@ func newService(dir string, headless bool) (*Service, error) {
 	}
 	return service, nil
 }
-func (s *Service) init(dir string) error {
-	if _, err := s.state.Exec("CREATE TABLE IF NOT EXISTS profiles(id TEXT PRIMARY KEY, config TEXT NOT NULL);CREATE TABLE IF NOT EXISTS setup(version INTEGER);" + versionDDL + ";" + directoryDDL + ";" + auditDDL + taskDDL + scheduleDDL + nativeDDL + rewriteDDL + journalDDL); err != nil {
-		return err
-	}
-	var n int
-	if err := s.state.QueryRow("SELECT count(*) FROM setup").Scan(&n); err != nil || n > 0 {
-		return err
-	}
-	path := filepath.Join(dir, "orders.sqlite")
-	if _, err := os.Stat(path); errors.Is(err, os.ErrNotExist) {
-		sample, e := sql.Open("sqlite", database.SQLiteURI(path, false))
-		if e != nil {
-			return e
-		}
-		defer sample.Close()
-		if _, e = sample.Exec("BEGIN;" + sampleSQL + "COMMIT;"); e != nil {
-			return e
-		}
-	}
-	profile := database.Profile{ID: "sample", Name: "商城示例", Kind: database.SQLite, DB: path, Env: "本地", Timeout: 30}
-	data, _ := json.Marshal(profile)
-	if _, err := s.state.Exec("INSERT OR IGNORE INTO profiles VALUES(?,?)", profile.ID, string(data)); err != nil {
-		return err
-	}
-	_, err := s.state.Exec("INSERT INTO setup VALUES(1)")
+func (s *Service) initCatalog() error {
+	_, err := s.state.Exec("CREATE TABLE IF NOT EXISTS profiles(id TEXT PRIMARY KEY, config TEXT NOT NULL);" + versionDDL + ";" + directoryDDL + ";" + auditDDL + taskDDL + scheduleDDL + nativeDDL + rewriteDDL + journalDDL)
 	return err
 }
 func (s *Service) Profiles() ([]database.Profile, error) {

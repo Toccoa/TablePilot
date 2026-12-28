@@ -9,6 +9,8 @@ run_stage() {
   echo "Native smoke: $1"
   TABLEPILOT_SMOKE_STAGE="$1" ./build/native-smoke
 }
+run_stage blank
+run_stage welcome
 run_stage save
 run_stage recover
 run_stage wingSave

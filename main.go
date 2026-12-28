@@ -15,6 +15,7 @@ import (
 var assets embed.FS
 
 var configRoot = os.UserConfigDir
+var openWorkspace = desktop.New
 var setupTestWindow func(*application.App, *desktop.Service)
 
 func main() {
@@ -28,7 +29,7 @@ func main() {
 		}
 		return
 	}
-	service, err := desktop.New(filepath.Join(base, "TablePilot"))
+	service, err := openWorkspace(filepath.Join(base, "TablePilot"))
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -67,7 +68,7 @@ func main() {
 		setupTestWindow(app, service)
 	}
 	window = app.Window.NewWithOptions(application.WebviewWindowOptions{
-		Title: "TablePilot", Width: 1400, Height: 900, MinWidth: 1024, MinHeight: 680, URL: "/",
+		Title: "TablePilot", Width: 1400, Height: 900, MinWidth: 1024, MinHeight: 680, URL: "/", Mac: workspaceChrome,
 	})
 	watchWindowRestore(window, service)
 	window.RegisterHook(events.Common.WindowClosing, func(e *application.WindowEvent) {

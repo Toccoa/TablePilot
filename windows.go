@@ -16,6 +16,10 @@ type WindowSeed struct {
 	Connection desktop.Connection `json:"connection"`
 	SQL        string             `json:"sql"`
 }
+
+// macOS keeps its window controls while the client area extends behind them.
+var workspaceChrome = application.MacWindow{TitleBar: application.MacTitleBarHidden}
+
 type queryView struct {
 	seed    WindowSeed
 	win     *application.WebviewWindow
@@ -47,7 +51,7 @@ func (q *QueryWindows) Open(id, text, slot string) (string, error) {
 	q.mu.Lock()
 	q.views[key] = v
 	q.mu.Unlock()
-	w := q.app.Window.NewWithOptions(application.WebviewWindowOptions{Name: key, Title: "TablePilot  ·  " + c.Profile.Name + "  /  " + c.Profile.Env, Width: 1180, Height: 800, MinWidth: 940, MinHeight: 620, URL: "/?queryWindow=" + key + "&slot=" + slot})
+	w := q.app.Window.NewWithOptions(application.WebviewWindowOptions{Name: key, Title: "TablePilot  ·  " + c.Profile.Name + "  /  " + c.Profile.Env, Width: 1180, Height: 800, MinWidth: 940, MinHeight: 620, URL: "/?queryWindow=" + key + "&slot=" + slot, Mac: workspaceChrome})
 	watchWindowRestore(w, q.service)
 	w.RegisterHook(events.Common.WindowClosing, func(e *application.WindowEvent) {
 		ok := v.closing.Swap(false)

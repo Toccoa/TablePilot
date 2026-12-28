@@ -13,7 +13,7 @@ import (
 
 func sample(t *testing.T, dir string) (*Service, database.Profile) {
 	t.Helper()
-	s, err := New(dir)
+	s, err := newFixtureService(dir)
 	if err != nil {
 		t.Fatal(err)
 	}

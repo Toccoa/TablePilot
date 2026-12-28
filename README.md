@@ -2,9 +2,9 @@
 
 **面向开发者和数据库专业用户的本地桌面工作台。**
 
-[English](README.en.md) · [下载测试候选](https://github.com/Toccoa/TablePilot/releases/tag/v0.5.1-rc.2) · [使用指南](docs/19-workbench-050.md) · [路线与设计](docs/README.md) · [参与贡献](CONTRIBUTING.md)
+[English](README.en.md) · [下载测试候选](https://github.com/Toccoa/TablePilot/releases/tag/v0.5.1-rc.3) · [使用指南](docs/19-workbench-050.md) · [路线与设计](docs/README.md) · [参与贡献](CONTRIBUTING.md)
 
-TablePilot 支持 MySQL、PostgreSQL 和 SQLite。用同一个工作台写 SQL、查看对象和执行计划、编辑表数据、迁移结构，并检查导出和备份任务。应用基于 Go、Wails v3、React 和 CodeMirror，首次启动自带 SQLite 商城示例库。
+TablePilot 支持 MySQL、PostgreSQL 和 SQLite。用同一个工作台写 SQL、查看对象和执行计划、编辑表数据、迁移结构，并检查导出和备份任务。应用基于 Go、Wails v3、React 和 CodeMirror，新构建首次启动进入空工作区，添加连接后即可使用。
 
 ![TablePilot 数据工作台与 SQL 查询结果](docs/images/workbench.png)
 
@@ -18,16 +18,16 @@ TablePilot 支持 MySQL、PostgreSQL 和 SQLite。用同一个工作台写 SQL�
 | 分析与大结果 | 执行计划历史、磁盘缓存、全局排序筛选和流式导出 |
 | 数据保护 | 后台任务、分块迁移续传、备份保留和恢复演练 |
 
-## 下载 v0.5.1-rc.2
+## 下载 v0.5.1-rc.3
 
-在 [GitHub 预发布页](https://github.com/Toccoa/TablePilot/releases/tag/v0.5.1-rc.2) 选择与你的系统匹配的附件，并核对随包提供的 SHA-256。
+在 [GitHub 预发布页](https://github.com/Toccoa/TablePilot/releases/tag/v0.5.1-rc.3) 选择与你的系统匹配的附件，并核对随包提供的 SHA-256。
 
 | 平台 | 附件 | 验证范围 |
 | --- | --- | --- |
 | macOS Apple Silicon | DMG 或 ZIP | 包校验与本地临时签名。未做 Developer ID 签名和公证，旧版 macOS 兼容性待核实。 |
 | Windows 10 / 11 x64 | Setup.exe，或包含同一安装器和实机脚本的 Validation.zip | 需预装 WebView2。已做交叉编译和静态校验，待 Windows 实机验证。 |
 
-当前为测试候选。请先使用内置示例库或可丢弃的测试库。保持系统安全策略开启。Intel Mac、Windows ARM64 和 Linux 暂无经验证的附件。完整说明见 [候选版发布说明](docs/releases/v0.5.1-rc.2.md) 和 [Windows 实机清单](scripts/windows/validation.txt)。
+当前为测试候选。请先连接可丢弃的测试库。保持系统安全策略开启。Intel Mac、Windows ARM64 和 Linux 暂无经验证的附件。完整说明见 [候选版发布说明](docs/releases/v0.5.1-rc.3.md) 和 [Windows 实机清单](scripts/windows/validation.txt)。
 
 ## 从源码构建
 

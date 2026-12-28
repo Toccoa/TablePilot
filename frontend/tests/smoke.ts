@@ -116,6 +116,33 @@ async function check() {
   const stage = await Call.ByName('main.Probe.Stage')
   if (stage === 'mixed') return (await import('./mixed')).mixed(false)
   const grid = active + '.dataGrid tbody'
+  if (stage === 'blank' || stage === 'welcome') {
+    if (/Mac/.test(navigator.platform) && !(await Call.ByName('main.Probe.CheckTitleBar', 1)))
+      throw Error('expected transparent macOS titlebar with native window buttons')
+    if (stage === 'blank') {
+      await until('.scrollTree .empty', '暂无连接')
+      if ((await api.profiles()).length || find('.tab') || find('.welcome .outline'))
+        throw Error('fresh workspace contains sample data or misplaced actions')
+    } else {
+      await until(grid, '108642')
+      await click('.tab.current .icon')
+      const actions = await until('.welcomeActions', '新建查询')
+      const [query, connection] = Array.from(actions.querySelectorAll('button'))
+      const a = query.getBoundingClientRect(),
+        b = connection.getBoundingClientRect()
+      if (a.width !== b.width || a.height !== b.height || a.top !== b.top || a.height !== 38)
+        throw Error('empty workspace actions are misaligned')
+      await Call.ByName('main.Probe.Snapshot', 41)
+      await click('.welcome .primary')
+      await until(active + '.cm-content')
+      await click('.tab.current .icon')
+    }
+    await until('.welcomeActions', '新建连接')
+    if (stage === 'blank') await Call.ByName('main.Probe.Snapshot', 40)
+    await click('.welcomeActions button:last-child')
+    await until('dialog[open]', 'SQLite')
+    return
+  }
   if (stage === 'wingSave' || stage === 'wingRestore') {
     if (stage === 'wingSave') {
       await until(grid, '108642')

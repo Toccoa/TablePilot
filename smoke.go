@@ -81,6 +81,9 @@ var soakDeadline time.Time
 func (p *Probe) Deadline() int64 { return soakDeadline.UnixMilli() }
 func init() {
 	configRoot = func() (string, error) { return os.MkdirTemp("", "tablepilot-smoke-") }
+	if os.Getenv("TABLEPILOT_SMOKE_STAGE") != "blank" {
+		openWorkspace = desktop.NewSmoke
+	}
 	setupTestWindow = func(a *application.App, service *desktop.Service) {
 		p := &Probe{app: a, service: service, ready: make(chan struct{}), start: make(chan struct{}), done: make(chan struct{}), cpuDone: make(chan struct{}), lowDone: make(chan struct{}), priorityCleared: make(chan struct{}), phaseRestore: make(chan struct{}), mixedWorkDone: make(chan struct{})}
 		p.mixedLastQuery = [2]chan struct{}{make(chan struct{}), make(chan struct{})}

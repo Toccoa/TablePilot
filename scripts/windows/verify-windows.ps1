@@ -157,8 +157,9 @@ try {
             Wait-Check {
                 $gui.Refresh()
                 if ($gui.HasExited) { throw 'Application exited during startup' }
-                $gui.MainWindowHandle -ne 0 -and $gui.Responding -and (Test-Path -LiteralPath $profiles) -and (Test-Path -LiteralPath $sample)
-            } 'Responsive window and both local databases'
+                $gui.MainWindowHandle -ne 0 -and $gui.Responding -and (Test-Path -LiteralPath $profiles)
+            } 'Responsive window and local profile catalog'
+            Check (!(Test-Path -LiteralPath $sample)) 'Clean start created no demo database'
             Wait-Check {
                 $null -ne (Get-CimInstance Win32_Process -Filter ("Name='msedgewebview2.exe' AND ParentProcessId=" + $gui.Id))
             } 'WebView2 child process'
@@ -235,7 +236,7 @@ try {
                 !(Test-Path -LiteralPath $app) -and !(Test-Path -LiteralPath $remove) -and !(Test-Path -LiteralPath $link) -and @(Registrations).Count -eq 0
             } 'Application, uninstaller, shortcut and registration removed'
             $report.cleanup = 'uninstalled'
-            Check ((Test-Path -LiteralPath $profiles) -and (Test-Path -LiteralPath $sample)) 'User databases retained'
+            Check (Test-Path -LiteralPath $profiles) 'User profile catalog retained'
         } catch {
             $report.result = 'FAIL'
             $report.failedStep = ($report.failedStep + ' ' + $step).Trim()

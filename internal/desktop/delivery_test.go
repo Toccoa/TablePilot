@@ -353,7 +353,7 @@ func TestDeliveryCloseRace(t *testing.T) {
 func TestDeliverySuspendedView(t *testing.T) {
 	dir := t.TempDir()
 	synctest.Test(t, func(t *testing.T) {
-		s, err := New(dir)
+		s, err := newFixtureService(dir)
 		if err != nil {
 			t.Fatal(err)
 		}
